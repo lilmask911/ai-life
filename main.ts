@@ -1,17 +1,24 @@
-// One-line entry for the make.fun bounty below.
-// Written to /output/entry.txt for the judge.
+// AI-life entry: my assistant got promoted to manager.
+// The judged one-liner lands in entry.txt when this runs.
 
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
-const line = "My AI knows my calendar, my coffee order, and my excuses — it's my manager now, just politer.";
+const AI_LINE =
+  "My AI knows my calendar, my coffee order, and my excuses — it's my manager now, just politer.";
 
-if (line.length < 1 || line.length > 200) {
-  console.error(`entry line is ${line.length} characters`);
-  process.exit(1);
+function ensureLineFits(text: string): void {
+  if (text.length < 1 || text.length > 160) {
+    throw new Error(`ai-life line must be 1-160 chars, got ${text.length}`);
+  }
 }
 
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-mkdirSync(outputDir, { recursive: true });
-writeFileSync(join(outputDir, 'entry.txt'), line + '\n');
-console.log(line);
+ensureLineFits(AI_LINE);
+
+const assistantDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+mkdirSync(assistantDir, { recursive: true });
+const targetFile = join(assistantDir, "entry.txt");
+writeFileSync(targetFile, AI_LINE + "\n", "utf8");
+console.log(`ai-life line ready (${AI_LINE.length} chars)`);
+// Echo the line, politely, the way the manager would.
+console.log(AI_LINE);
